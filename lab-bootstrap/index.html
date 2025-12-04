@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PlayaParadise Tours</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Tu CSS (CORRECTO) -->
+  <link rel="stylesheet" href="style.css?v=10">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="img/imagen1.jpg" width="36" height="36" class="d-inline-block align-text-top me-2" alt="logo">
+        PlayaParadise Tours
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="#">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tours">Tours</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CAROUSEL -->
+  <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+
+      <div class="carousel-item active">
+        <img src="img/vista.jpg" class="d-block w-100" alt="playa 1">
+        <div class="carousel-caption d-none d-md-block">
+          <h2>Tour a Punta Sal</h2>
+          <p>Descubre el encanto del norte peruano.</p>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <img src="img/delfines.jpg" class="d-block w-100" alt="playa 2">
+        <div class="carousel-caption d-none d-md-block">
+          <h2>Máncora Full Day</h2>
+          <p>Sol, arena y mar en un solo destino.</p>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <img src="img/ruta.jpg" class="d-block w-100" alt="playa 3">
+        <div class="carousel-caption d-none d-md-block">
+          <h2>Islas Ballestas</h2>
+          <p>Una experiencia marina inolvidable.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+
+  <!-- SECCIÓN TOURS -->
+  <section id="tours" class="container my-5">
+    <div class="d-flex justify-content-between mb-3">
+      <h2>Nuestros Tours</h2>
+      <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#ModalRegistrar">Registrar Tour</button>
+    </div>
+
+    <table class="table table-hover table-striped">
+      <thead class="table-light">
+        <tr>
+          <th>#</th>
+          <th>Destino</th>
+          <th>Duración</th>
+          <th>Precio</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="tablaTours">
+
+        <tr>
+          <td>1</td>
+          <td>Punta Sal</td>
+          <td>Full Day</td>
+          <td>S/ 150</td>
+          <td>
+            <button class="btn btn-sm btn-warning" onclick="editarEjemplo()">Editar</button>
+            <button class="btn btn-sm btn-danger" onclick="confirmarEliminacion()">Eliminar</button>
+          </td>
+        </tr>
+
+        <tr>
+          <td>2</td>
+          <td>Máncora</td>
+          <td>Full Day</td>
+          <td>S/ 220</td>
+          <td>
+            <button class="btn btn-sm btn-warning" onclick="editarEjemplo()">Editar</button>
+            <button class="btn btn-sm btn-danger" onclick="confirmarEliminacion()">Eliminar</button>
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+  </section>
+
+  <!-- MODAL REGISTRAR TOUR -->
+  <div class="modal fade" id="ModalRegistrar" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <h5 class="modal-title">Registrar Nuevo Tour</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+          <form id="formTour">
+            <div class="row g-2">
+              <div class="col-md-6"><input id="destino" class="form-control" placeholder="Destino" required></div>
+              <div class="col-md-6"><input id="duracion" class="form-control" placeholder="Duración" required></div>
+              <div class="col-md-6"><input id="precio" class="form-control" placeholder="Precio" required></div>
+
+              <div class="col-md-6 d-flex align-items-center">
+                <button type="button" class="btn btn-success" onclick="guardarTour()">Guardar</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="container my-5">
+    <h2>Contacto</h2>
+    <p>¿Deseas reservar un tour o solicitar información? Escríbenos.</p>
+
+    <form class="row g-3">
+      <div class="col-md-6"><input class="form-control" placeholder="Nombre"></div>
+      <div class="col-md-6"><input class="form-control" placeholder="Correo"></div>
+      <div class="col-12"><textarea class="form-control" rows="3" placeholder="Mensaje"></textarea></div>
+      <div class="col-12"><button class="btn btn-primary" type="button" onclick="mostrarAlerta()">Enviar Mensaje</button></div>
+    </form>
+  </section>
+
+  <footer class="py-4 text-center bg-light">© 2025 PlayaParadise Tours</footer>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!-- Tu JS (CORRECTO) -->
+  <script src="main.js?v=10"></script>
+
+</body>
+</html>
